@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>بوابة المحاضر - جامعة الغردقة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <img src="image0.gif" alt="شعار جامعة الغردقة" class="logo">
+                <div class="university-name">Hurghada University <br> جامعة الغردقة</div>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li data-view="dashboard" class="active"><a onclick="showView('dashboard')"><i class="fas fa-tachometer-alt"></i> لوحة القيادة</a></li>
+                    <li data-view="courses"><a onclick="showView('courses')"><i class="fas fa-book-open"></i> دوراتي</a></li>
+                    <li data-view="sessions"><a onclick="showView('sessions')"><i class="fas fa-chalkboard-teacher"></i> الجلسات</a></li>
+                    <li data-view="attendance"><a onclick="showView('attendance')"><i class="fas fa-user-check"></i> الحضور</a></li>
+                    <li data-view="profile"><a onclick="showView('profile')"><i class="fas fa-user-circle"></i> ملفي الشخصي</a></li>
+                    <li class="logout"><a href="#logout"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="university-info-header">
+                    <img src="image0.gif" alt="شعار جامعة الغردقة" class="logo">
+                    <span class="uni-name-header">جامعة الغردقة</span>
+                </div>
+                <h1 id="page-main-title"> الصفحه الرئيسيه</h1> 
+            </header>
+            <div id="sessions" class="page-view">
+    <div class="header-with-action">
+        <h2>المحاضرات</h2>
+        <button class="btn-edit-session" onclick="openModal('add-session-modal')">إضافة محاضرة</button>
+    </div>
+
+    <div class="filters-container">
+        <input type="text" placeholder="البحث حسب العنوان أو الدورة..." class="filter-input">
+        <select class="filter-select">
+            <option value="">جميع الدورات</option>
+            <option value="databases">قواعد البيانات</option>
+            <option value="web-dev">تطوير الويب</option>
+        </select>
+        <select class="filter-select">
+            <option value="">جميع الحالات</option>
+            <option value="finished">مُنتهية</option>
+            <option value="upcoming">قريباً</option>
+            <option value="active">جاري</option>
+        </select>
+        <button class="btn-primary">تطبيق الفلاتر</button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>الرقم</th>
+                    <th>العنوان</th>
+                    <th>الدورة</th>
+                    <th>الحالة</th>
+                    <th>التاريخ</th>
+                    <th>الوقت</th>
+                    <th>الموقع</th>
+                    <th>حالة الحضور</th>
+                    <th>نسبة الحضور</th>
+                    <th>الإجراء</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>مقدمة في قواعد البيانات</td>
+                    <td>قواعد البيانات</td>
+                    <td><span class="status-badge finished">مُنتهية</span></td>
+                    <td>2025/12/16</td>
+                    <td>8:00 مساءً</td>
+                    <td>غرفة 32</td>
+                    <td><span class="status-badge finished">تم المراجعة</span></td>
+                    <td>95%</td>
+                    <td>
+                        <button class="btn-action edit"
+                            onclick="openModal('add-session-modal', true)">تعديل</button>
+                        <button class="btn-action view"
+                            onclick="showSessionDetails('قواعد البيانات', 1, 'Finished', '2025/12/16', '8:00 pm', 'غرفة 32', 12, 32)">عرض</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>مخططات ER</td>
+                    <td>قواعد البيانات</td>
+                    <td><span class="status-badge coming-soon">قريباً</span></td>
+                    <td>2025/12/23</td>
+                    <td>8:00 مساءً</td>
+                    <td>غرفة 32</td>
+                    <td><span class="status-badge need-review">يحتاج مراجعة</span></td>
+                    <td>-</td>
+                    <td>
+                        <button class="btn-action edit"
+                            onclick="openModal('add-session-modal', true)">تعديل</button>
+                        <button class="btn-action view"
+                            onclick="showSessionDetails('قواعد البيانات', 2, 'Coming Soon', '2025/12/23', '8:00 pm', 'غرفة 32', 12, 32)">عرض</button>
+                    </td>
+                </tr>
+                </tbody>
+        </table>
+    </div>
+</div>
+
+            <section class="page-content">
+
+                <div id="dashboard" class="page-view active">
+                    <h2 class="section-title">ملخص المدرب</h2>
+                    <div class="quick-summary">
+                        <div class="summary-card card">
+                            <h3>الدورات النشطة</h3>
+                            <p class="count">3</p>
+                            <button class="btn-view-details" onclick="showView('courses')">عرض التفاصيل</button>
+                        </div>
+                        <div class="summary-card card">
+                            <h3>الجلسات القادمة</h3>
+                            <p class="count">2</p>
+                            <button class="btn-view-details" onclick="showView('sessions')">عرض التفاصيل</button>
+                        </div>
+                    </div>
+                    <div class="today-sessions card-list">
+                        <h2 class="section-title">جلسات اليوم</h2>
+                        <div class="session-item card">
+                            <div class="session-info">
+                                <h3>مقدمة في البرمجة باستخدام بايثون</h3>
+                                <p>الجلسة 4: 4:00 مساءً | القاعة: 46</p>
+                            </div>
+                            <button class="btn-details" onclick="viewSessionAttendance('Python', 'Session 4')">عرض التفاصيل</button>
+                        </div>
+                        <div class="session-item card">
+                            <div class="session-info">
+                                <h3>تحليل البيانات للمبتدئين</h3>
+                                <p>الجلسة 4: 2:00 مساءً | القاعة: 46</p>
+                            </div>
+                            <button class="btn-details" onclick="viewSessionAttendance('Data Analysis', 'Session 4')">عرض التفاصيل</button>
+                        </div>
+                        </div>
+                </div>
+
+                <div id="courses" class="page-view">
+                    <div class="header-with-action">
+        <button class="btn-edit-session" onclick="openModal('add-course-modal')">إضافة دورة جديدة</button>
+        <h2 class="section-title">دوراتي</h2>
+    </div>
+            
+                    <div class="filter-bar card">
+                        <input type="text" placeholder="اسم الدورة" class="search-input">
+                        <select>
+                            <option>جميع الحالات</option>
+                        </select>
+                        <select>
+                            <option>جميع التخصصات</option>
+                        </select>
+                        <input type="date">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="course-card card" onclick="showCourseDetails('Databases', 12, '16 / 12 / 2025', 'room 32', 32, 4)">
+                        <div class="course-info">
+                            <h3>قواعد البيانات (Databases)</h3>
+                            <p>الحالة: <span class="badge active">نشط</span> | الجلسات: 12 | تاريخ البدء: 16 / 12 / 2025 | القاعة: 32</p>
+                        </div>
+                        <button class="btn-details">عرض التفاصيل</button>
+                    </div>
+                    </div>
+
+                <div id="course-details" class="page-view">
+                    <div class="header-with-back">
+                        <button class="btn-back" onclick="showView('courses')"><i class="fas fa-arrow-right"></i> العودة إلى الدورات</button>
+                    </div>
+
+                    <h2 id="course-details-title" class="section-title">تفاصيل الدورة</h2>
+                    <div class="course-stats card" id="course-stats-info">
+                        </div>
+
+                    <div class="tabs-container card">
+                        <div class="tab-header">
+                            <button class="tab-button active" onclick="changeTab('course-details', 'sessions-tab', this)">الجلسات</button>
+                            <button class="tab-button" onclick="changeTab('course-details', 'materials-tab', this)">المواد التعليمية</button>
+                        </div>
+
+                        <div id="sessions-tab" class="tab-content active">
+                            <div class="completed-info">الجلسات المكتملة: <span id="completed-sessions-count">4</span> / <span id="total-sessions-count">12</span></div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>الرقم</th>
+                                        <th>العنوان</th>
+                                        <th>الحالة</th>
+                                        <th>التاريخ</th>
+                                        <th>الوقت</th>
+                                        <th>القاعة</th>
+                                        <th>حالة الحضور</th>
+                                        <th>نسبة الحضور</th>
+                                        <th>الإجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>مقدمة</td>
+                                        <td><span class="status-badge finished">مُكتملة</span></td>
+                                        <td>16/12/2025</td>
+                                        <td>8:00 م</td>
+                                        <td>32</td>
+                                        <td><span class="status-badge finished">مكتمل</span></td>
+                                        <td>95%</td>
+                                        <td><button class="btn-action edit" onclick="openModal('add-session-modal', true)">تعديل</button></td>
+                                    </tr>
+                                    </tbody>
+                            </table>
+                        </div>
+                        <div id="materials-tab" class="tab-content">
+                            <p>واجهة إدارة المواد التعليمية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="attendance" class="page-view">
+                    <h2 class="section-title">تسجيل الحضور</h2>
+                    <div class="controls-row attendance-filter-card card">
+                        <div class="select-group">
+                            <label for="course-select">الدورة</label>
+                            <select id="course-select" class="styled-select">
+                                <option value="">-- اختر الدورة --</option>
+                                <option value="Python">بايثون</option>
+                                <option value="Databases">قواعد البيانات</option>
+                            </select>
+                        </div>
+                        <div class="select-group">
+                            <label for="session-select">الجلسة</label>
+                            <select id="session-select" class="styled-select">
+                                <option value="">-- اختر الجلسة --</option>
+                                <option value="Session 1">الجلسة 1 (16/12/2025)</option>
+                            </select>
+                        </div>
+                        <div class="select-group">
+                            <label>&nbsp;</label>
+                            <button class="btn-load-data">تحميل بيانات الحضور</button>
+                        </div>
+                    </div>
+
+                    <div class="students-table-container card">
+                        <h3>قائمة الطلاب وتحديد الحضور</h3>
+                        <p class="attendance-info-note">الدورة: قواعد البيانات | الجلسة: 1 | عدد المسجلين: 32 طالب</p>
+                        <table class="data-table attendance-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم الطالب</th>
+                                    <th>الاسم</th>
+                                    <th class="status-col">حاضر</th>
+                                    <th class="status-col">غائب</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1001</td>
+                                    <td>أحمد علي</td>
+                                    <td class="status-col"><input type="radio" name="att_1001" value="present" checked></td>
+                                    <td class="status-col"><input type="radio" name="att_1001" value="absent"></td>
+                                </tr>
+                                </tbody>
+                        </table>
+                        <div class="save-button-area">
+                            <button class="btn-save" id="save-attendance-btn" disabled>حفظ تغييرات الحضور</button>
+                        </div>
+                    </div>
+                </div>
+                
+
+                <div id="profile" class="page-view">
+                    <h2 class="section-title">ملفي الشخصي</h2>
+                    <div class="profile-card info-section card">
+                        <h3>المعلومات الشخصية</h3>
+                        <div class="form-row">
+                            <div class="form-group"><label>الرقم التعريفي</label><input type="text" value="Instructor_Id" readonly></div>
+                            <div class="form-group"><label>الاسم الكامل</label><input type="text" value="أ.د. علي سعيد"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>البريد الإلكتروني</label><input type="email" value="Instructor@hu.edu.eg" readonly></div>
+                            <div class="form-group"><label>رقم الهاتف</label><input type="tel" value="+20 109 456 7590"></div>
+                        </div>
+                        <div class="personal-info-actions">
+                            <button class="btn-save">حفظ التغييرات</button>
+                        </div>
+                    </div>
+
+                    <div class="profile-card password-section card">
+                        <h3>تغيير كلمة المرور</h3>
+                        <div class="form-group"><label>كلمة المرور الحالية</label><input type="password"></div>
+                        <div class="form-group"><label>كلمة المرور الجديدة</label><input type="password"></div>
+                        <div class="form-group"><label>تأكيد كلمة المرور</label><input type="password"></div>
+                        <div class="password-actions">
+                            <button class="btn-update-password">تحديث كلمة المرور</button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+   <div id="add-session-modal" class="modal">
+    <div class="modal-content large-modal">
+        <span class="close-button" onclick="closeModal('add-session-modal')">&times;</span>
+        <h3 id="session-modal-title">إضافة محاضرة جديدة</h3>
+        
+        <form class="modal-body">
+            <h4>معلومات المحاضرة الأساسية</h4>
+            
+            <div class="form-group required">
+                <label for="session-title">عنوان المحاضرة</label>
+                <input type="text" id="session-title" placeholder="مثال: مقدمة في قواعد البيانات - الجلسة الأولى" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group required">
+                    <label for="session-course">الدورة التابعة</label>
+                    <select id="session-course" required>
+                        <option value="">-- اختر دورة --</option>
+                        <option value="db">قواعد البيانات</option>
+                        <option value="python">مقدمة في بايثون</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="session-instructor">المحاضر / الدكتور</label>
+                    <input type="text" id="session-instructor" value="أ.د. علي سعيد" readonly> </div>
+            </div>
+
+            <h4>التوقيت والموقع</h4>
+            <div class="form-row">
+                <div class="form-group required">
+                    <label for="session-date">التاريخ</label>
+                    <input type="date" id="session-date" required>
+                </div>
+                <div class="form-group required">
+                    <label for="session-time">وقت البدء</label>
+                    <input type="time" id="session-time" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group required">
+                    <label for="session-duration">مدة المحاضرة (بالدقائق)</label>
+                    <input type="number" id="session-duration" placeholder="مثال: 120 دقيقة" min="30" required>
+                </div>
+                <div class="form-group required">
+                    <label for="session-location">القاعة / الموقع</label>
+                    <input type="text" id="session-location" placeholder="مثال: غرفة 32" required>
+                </div>
+            </div>
+        </form>
+
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeModal('add-session-modal')">إلغاء</button>
+            <button class="btn-primary" type="submit" id="save-session-btn">حفظ المحاضرة</button>
+        </div>
+    </div>
+</div>
+<div id="add-course-modal" class="modal">
+    <div class="modal-content large-modal">
+        <span class="close-button" onclick="closeModal('add-course-modal')">&times;</span>
+        <h3 id="course-modal-title">إضافة دورة تدريبية جديدة</h3>
+        
+        <form class="modal-body">
+            <h4>المعلومات الأساسية</h4>
+            <div class="form-row">
+                <div class="form-group required">
+                    <label for="course-name">اسم الدورة (بالعربية)</label>
+                    <input type="text" id="course-name" placeholder="مثال: مقدمة في قواعد البيانات" required>
+                </div>
+                <div class="form-group">
+                    <label for="course-name-en">اسم الدورة (بالإنجليزية)</label>
+                    <input type="text" id="course-name-en" placeholder="مثال: Databases Introduction">
+                </div>
+            </div>
+
+            <div class="form-group required">
+                <label for="course-description">وصف موجز للدورة</label>
+                <textarea id="course-description" rows="3" placeholder="أهداف الدورة والموضوعات التي تغطيها..."></textarea>
+            </div>
+
+            <h4>التفاصيل التنظيمية</h4>
+            <div class="form-row">
+                <div class="form-group required">
+                    <label for="course-start-date">تاريخ البدء</label>
+                    <input type="date" id="course-start-date" required>
+                </div>
+                <div class="form-group required">
+                    <label for="course-duration">عدد الجلسات / الأسابيع المقررة</label>
+                    <input type="number" id="course-duration" placeholder="مثال: 12 جلسة" min="1" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group required">
+                    <label for="course-major">التخصص / الكلية</label>
+                    <select id="course-major" required>
+                        <option value="">-- اختر تخصصاً --</option>
+                        <option value="IT">تكنولوجيا المعلومات</option>
+                        <option value="Arts">الآداب</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="course-status">الحالة الافتراضية</label>
+                    <select id="course-status">
+                        <option value="coming-soon">قريباً</option>
+                        <option value="active">نشط</option>
+                    </select>
+                </div>
+            </div>
+        </form>
+
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeModal('add-course-modal')">إلغاء</button>
+            <button class="btn-primary" type="submit" id="save-course-btn">حفظ الدورة</button>
+        </div>
+    </div>
+</div>
+    <script src="script.js"></script>
+</body>
+
+</html>
